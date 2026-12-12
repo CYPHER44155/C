@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 11 IUPAC Nomenclature — Interactive JEE Prep Tracker</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 rounded-full">
+              Organic Chemistry • Class 11
+            </span>
+            <span class="px-2.5 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 rounded-full">
+              JEE Mains &amp; Advanced
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">
+            IUPAC Nomenclature Prep Tracker
+          </h1>
+        </div>
+
+        <!-- Student Profile Quick Inputs & Actions -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Student Name"
+            aria-label="Student Name"
+            class="px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 w-36 sm:w-40"
+          />
+          <select
+            id="targetExam"
+            aria-label="Target Exam"
+            class="px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+          >
+            <option value="JEE Mains + Adv">JEE Mains + Adv</option>
+            <option value="JEE Mains">JEE Mains</option>
+            <option value="Class 11 Boards">Class 11 Boards</option>
+          </select>
+          <button
+            id="resetBtn"
+            type="button"
+            class="px-3 py-2 text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition cursor-pointer"
+            title="Reset all saved progress"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar & Live Stats -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="text-xs sm:text-sm font-semibold text-slate-700">
+            Overall Syllabus Mastery
+          </span>
+          <div class="flex items-center gap-3 text-xs sm:text-sm">
+            <span class="text-slate-500">
+              Completed Milestones: <strong id="completedChecksText" class="text-slate-900">0 / 72</strong>
+            </span>
+            <span id="overallPercentBadge" class="px-2.5 py-0.5 font-bold bg-teal-600 text-white rounded-full">
+              0%
+            </span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+          <div
+            id="overallProgressBar"
+            class="bg-teal-600 h-2.5 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- Unit Summary Cards -->
+    <section aria-label="Unit Progress Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="unitCardsContainer">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap gap-1.5">
+      <button
+        type="button"
+        data-tab="syllabus"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold rounded-lg bg-teal-600 text-white transition cursor-pointer"
+      >
+        1. Master Syllabus Checklist
+      </button>
+      <button
+        type="button"
+        data-tab="practice"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        2. Practice &amp; Mock Test Log
+      </button>
+      <button
+        type="button"
+        data-tab="mistakes"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        3. Traps &amp; Mistake Log
+      </button>
+      <button
+        type="button"
+        data-tab="reference"
+        class="tab-btn flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+      >
+        4. Quick Priority Table
+      </button>
+    </div>
+
+    <!-- TAB 1: MASTER SYLLABUS CHECKLIST -->
+    <section id="tab-syllabus" class="tab-panel space-y-4">
+      <!-- Filter & Search Bar -->
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Filter Focus:</span>
+          <button type="button" data-filter="ALL" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white cursor-pointer">All Topics</button>
+          <button type="button" data-filter="Very High" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Very High</button>
+          <button type="button" data-filter="High" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">High</button>
+          <button type="button" data-filter="JEE Adv" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">JEE Adv</button>
+          <button type="button" data-filter="Core" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Core</button>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <input
+            type="text"
+            id="topicSearch"
+            placeholder="Search topics or concepts..."
+            class="w-full pl-3 pr-8 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+      </div>
+
+      <!-- Legend Pill Box -->
+      <div class="bg-teal-50/70 border border-teal-200 rounded-xl p-3.5 text-xs sm:text-sm text-teal-950 flex flex-wrap gap-x-6 gap-y-1.5">
+        <span><strong>Lec:</strong> Theory &amp; Notes</span>
+        <span><strong>NCERT:</strong> Intext &amp; Exercises</span>
+        <span><strong>DPP:</strong> Coaching Module</span>
+        <span><strong>PYQs:</strong> JEE Mains &amp; Adv</span>
+        <span><strong>Rev 1 / Rev 2:</strong> Spaced Revision</span>
+      </div>
+
+      <!-- Syllabus Table Container -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
+                <th class="py-3.5 px-4 w-[42%]">Topic &amp; Sub-concepts</th>
+                <th class="py-3.5 px-3 w-[12%]">JEE Focus</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">Lec</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">NCERT</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">DPP</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">PYQs</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">Rev 1</th>
+                <th class="py-3.5 px-2 text-center w-[7.5%]">Rev 2</th>
+              </tr>
+            </thead>
+            <tbody id="syllabusTableBody" class="divide-y divide-slate-200 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE & MOCK TEST LOG -->
+    <section id="tab-practice" class="tab-panel hidden space-y-4">
+      <!-- Practice Summary Banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Total Target Questions</p>
+          <p id="totalTargetQs" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Total Solved Questions</p>
+          <p id="totalSolvedQs" class="text-2xl font-extrabold text-teal-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase text-slate-500">Average Accuracy</p>
+          <p id="avgAccuracy" class="text-2xl font-extrabold text-amber-600 mt-1">—</p>
+        </div>
+      </div>
+
+      <!-- Editable Practice Log Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Question Bank &amp; Test Tracker</h2>
+            <p class="text-xs text-slate-500">Enter your target, solved count, and accuracy % — saves automatically.</p>
+          </div>
+          <button
+            type="button"
+            id="addPracticeRowBtn"
+            class="px-3.5 py-2 text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-lg transition cursor-pointer"
+          >
+            + Add Custom Resource
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
+                <th class="py-3 px-4 w-[36%]">Practice Resource / Test</th>
+                <th class="py-3 px-3 text-center w-[15%]">Target Qs</th>
+                <th class="py-3 px-3 text-center w-[15%]">Solved Qs</th>
+                <th class="py-3 px-3 text-center w-[15%]">Accuracy %</th>
+                <th class="py-3 px-3 text-center w-[19%]">Date Completed</th>
+              </tr>
+            </thead>
+            <tbody id="practiceTableBody" class="divide-y divide-slate-200 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HIGH-YIELD TRAPS & PERSONAL MISTAKE LOG -->
+    <section id="tab-mistakes" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Add & View Personal Mistakes -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+            <h2 class="text-base font-bold text-slate-900">Log a New IUPAC Mistake or Exception</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <select
+                id="mistakeTag"
+                class="px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="Priority Order">Priority Order</option>
+                <option value="Lowest Locant">Lowest Locant</option>
+                <option value="Bicyclo / Spiro">Bicyclo / Spiro</option>
+                <option value="Special Suffix">Special Suffix</option>
+                <option value="Aromatic / Retained">Aromatic / Retained</option>
+              </select>
+              <input
+                type="text"
+                id="mistakeCompound"
+                placeholder="Compound / Formula (e.g., 2-formylbenzoic acid)"
+                class="sm:col-span-2 px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+            <textarea
+              id="mistakeNote"
+              rows="2"
+              placeholder="What trap did you fall into? Write the correct rule to remember..."
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+            ></textarea>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                id="addMistakeBtn"
+                class="px-4 py-2 text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-lg transition cursor-pointer"
+              >
+                Save to Mistake Log
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Mistakes List -->
+          <div id="mistakesList" class="space-y-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Right: Classic JEE IUPAC Traps Reference -->
+        <div class="lg:col-span-5">
+          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-amber-950 flex items-center gap-2">
+              <span>⚠️ Top 5 JEE IUPAC Exam Traps</span>
+            </h3>
+            <ul class="space-y-3 text-xs sm:text-sm text-amber-950">
+              <li class="bg-white/80 p-3 rounded-lg border border-amber-200/80">
+                <strong class="block text-amber-900">1. First Point of Difference vs. Lowest Sum</strong>
+                Always pick the numbering with the smaller locant at the <em>first</em> point of difference (e.g., <code>2,7,8</code> beats <code>3,4,9</code> even though 3+4+9 = 16 &lt; 17).
+              </li>
+              <li class="bg-white/80 p-3 rounded-lg border border-amber-200/80">
+                <strong class="block text-amber-900">2. Enyne Double Bond Tie-Breaker</strong>
+                Double bond gets lower number over triple bond <em>only</em> when locant sets from both ends are identical (e.g., <code>pent-1-en-4-yne</code>, but <code>pent-3-en-1-yne</code>).
+              </li>
+              <li class="bg-white/80 p-3 rounded-lg border border-amber-200/80">
+                <strong class="block text-amber-900">3. Formyl- vs. Oxo- for Aldehydes</strong>
+                Use <strong>oxo-</strong> when the aldehyde carbon is part of the parent chain; use <strong>formyl-</strong> when it is outside the parent chain.
+              </li>
+              <li class="bg-white/80 p-3 rounded-lg border border-amber-200/80">
+                <strong class="block text-amber-900">4. Alphabetizing Prefixes</strong>
+                Ignore multiplicative prefixes (<em>di-, tri-, tetra-</em>) when alphabetizing, but <strong>include</strong> <em>iso-, neo-,</em> and <em>cyclo-</em>.
+              </li>
+              <li class="bg-white/80 p-3 rounded-lg border border-amber-200/80">
+                <strong class="block text-amber-900">5. Bicyclo vs. Spiro Numbering</strong>
+                <strong>Bicyclo:</strong> Start at bridgehead &rarr; longest bridge &rarr; second longest &rarr; shortest.<br />
+                <strong>Spiro:</strong> Start adjacent to spiro atom &rarr; <em>smaller</em> ring first &rarr; larger ring.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUICK PRIORITY TABLE -->
+    <section id="tab-reference" class="tab-panel hidden">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200">
+          <h2 class="text-base font-bold text-slate-900">Functional Group Priority Order (High &rarr; Low)</h2>
+          <p class="text-xs text-slate-500">Quick revision sheet for polyfunctional compounds.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[600px] text-sm">
+            <thead>
+              <tr class="bg-slate-100 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
+                <th class="py-3 px-4">Rank</th>
+                <th class="py-3 px-4">Functional Group</th>
+                <th class="py-3 px-4">Formula</th>
+                <th class="py-3 px-4">Prefix (Substituent)</th>
+                <th class="py-3 px-4">Suffix (Principal)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">1</td><td class="py-2.5 px-4 font-semibold">Carboxylic Acid</td><td class="py-2.5 px-4 font-mono text-xs">-COOH</td><td class="py-2.5 px-4">carboxy-</td><td class="py-2.5 px-4 font-medium">-oic acid / -carboxylic acid</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">2</td><td class="py-2.5 px-4 font-semibold">Sulfonic Acid</td><td class="py-2.5 px-4 font-mono text-xs">-SO<sub>3</sub>H</td><td class="py-2.5 px-4">sulfo-</td><td class="py-2.5 px-4 font-medium">-sulfonic acid</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">3</td><td class="py-2.5 px-4 font-semibold">Ester</td><td class="py-2.5 px-4 font-mono text-xs">-COOR</td><td class="py-2.5 px-4">alkoxycarbonyl-</td><td class="py-2.5 px-4 font-medium">-oate / -carboxylate</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">4</td><td class="py-2.5 px-4 font-semibold">Acid Halide</td><td class="py-2.5 px-4 font-mono text-xs">-COX</td><td class="py-2.5 px-4">halocarbonyl-</td><td class="py-2.5 px-4 font-medium">-oyl halide / -carbonyl halide</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">5</td><td class="py-2.5 px-4 font-semibold">Amide</td><td class="py-2.5 px-4 font-mono text-xs">-CONH<sub>2</sub></td><td class="py-2.5 px-4">carbamoyl-</td><td class="py-2.5 px-4 font-medium">-amide / -carboxamide</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">6</td><td class="py-2.5 px-4 font-semibold">Nitrile (Cyanide)</td><td class="py-2.5 px-4 font-mono text-xs">-CN</td><td class="py-2.5 px-4">cyano-</td><td class="py-2.5 px-4 font-medium">-nitrile / -carbonitrile</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">7</td><td class="py-2.5 px-4 font-semibold">Aldehyde</td><td class="py-2.5 px-4 font-mono text-xs">-CHO</td><td class="py-2.5 px-4">formyl- / oxo-</td><td class="py-2.5 px-4 font-medium">-al / -carbaldehyde</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">8</td><td class="py-2.5 px-4 font-semibold">Ketone</td><td class="py-2.5 px-4 font-mono text-xs">&gt;C=O</td><td class="py-2.5 px-4">oxo- / keto-</td><td class="py-2.5 px-4 font-medium">-one</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">9</td><td class="py-2.5 px-4 font-semibold">Alcohol</td><td class="py-2.5 px-4 font-mono text-xs">-OH</td><td class="py-2.5 px-4">hydroxy-</td><td class="py-2.5 px-4 font-medium">-ol</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">10</td><td class="py-2.5 px-4 font-semibold">Thiol</td><td class="py-2.5 px-4 font-mono text-xs">-SH</td><td class="py-2.5 px-4">mercapto-</td><td class="py-2.5 px-4 font-medium">-thiol</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold text-teal-700">11</td><td class="py-2.5 px-4 font-semibold">Amine</td><td class="py-2.5 px-4 font-mono text-xs">-NH<sub>2</sub></td><td class="py-2.5 px-4">amino-</td><td class="py-2.5 px-4 font-medium">-amine</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (No native alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Reset All Progress?</h3>
+      <p class="text-sm text-slate-600">
+        This will clear all checked syllabus boxes, practice numbers, and mistake notes. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Progress saved
+  </div>
+
+  <script>
+    // Syllabus Data matching the Class 11 IUPAC JEE Prep Tracker
+    const SYLLABUS_DATA = [
+      {
+        unitId: 'u1',
+        unitTitle: 'Unit 1: Structural Representation & Classification',
+        shortTitle: 'Unit 1: Structures',
+        topics: [
+          {
+            id: 't1',
+            title: 'Formula Representations & Hybridization',
+            sub: 'Complete, condensed, bond-line formulas; hidden H-atoms; sp³, sp², sp carbons',
+            priority: 'Core',
+          },
+          {
+            id: 't2',
+            title: 'Classification of Organic Compounds',
+            sub: 'Acyclic, alicyclic (homocyclic/heterocyclic), aromatic (benzenoid & non-benzenoid)',
+            priority: 'Core',
+          },
+          {
+            id: 't3',
+            title: 'Degree of Carbon, Hydrogen & Special Positions',
+            sub: '1°, 2°, 3°, 4° carbons; allylic, benzylic, vinylic, and aryl positions',
+            priority: 'High',
+          },
+        ],
+      },
+      {
+        unitId: 'u2',
+        unitTitle: 'Unit 2: Core IUPAC Rules (Alkanes, Alkenes & Alkynes)',
+        shortTitle: 'Unit 2: Core Rules',
+        topics: [
+          {
+            id: 't4',
+            title: 'Longest Chain & Lowest Locant Rule',
+            sub: 'Parent chain priority order; first point of difference (vs. lowest sum trap)',
+            priority: 'High',
+          },
+          {
+            id: 't5',
+            title: 'Alphabetical Order & Complex Substituents',
+            sub: 'Ignoring di/tri/tetra vs. iso/neo/cyclo; branched alkyl groups in parentheses',
+            priority: 'High',
+          },
+          {
+            id: 't6',
+            title: 'Alkenes, Alkynes & Enynes',
+            sub: 'Multiple bond priority; double vs. triple bond tie-breaker locant rule',
+            priority: 'High',
+          },
+        ],
+      },
+      {
+        unitId: 'u3',
+        unitTitle: 'Unit 3: Polyfunctional Compounds (Highest JEE Weightage)',
+        shortTitle: 'Unit 3: Polyfunctional',
+        topics: [
+          {
+            id: 't7',
+            title: 'Functional Group Priority Table',
+            sub: 'Mastery of prefix vs. suffix names from −COOH down to −NH₂ & ethers',
+            priority: 'Very High',
+          },
+          {
+            id: 't8',
+            title: 'Special Carbon-Terminating Suffixes',
+            sub: '-carbaldehyde, -carboxylic acid, -carbonitrile (rings & 3+ identical groups)',
+            priority: 'Very High',
+          },
+          {
+            id: 't9',
+            title: 'Formyl vs. Oxo & Ester/Amide Substituents',
+            sub: 'Distinguishing counted vs. uncounted −CHO carbons; N-substituted amides/amines',
+            priority: 'High',
+          },
+        ],
+      },
+      {
+        unitId: 'u4',
+        unitTitle: 'Unit 4: Alicyclic, Bicyclic, Spiro & Aromatic Systems',
+        shortTitle: 'Unit 4: Rings & Aromatics',
+        topics: [
+          {
+            id: 't10',
+            title: 'Monocyclic Compounds (Ring vs. Chain)',
+            sub: 'Selecting parent based on principal functional group, unsaturation, or carbon count',
+            priority: 'High',
+          },
+          {
+            id: 't11',
+            title: 'Bicyclo & Spiro Nomenclature',
+            sub: 'bicyclo[x.y.z]alkane (bridgehead longest path) & spiro[x.y]alkane (smaller ring first)',
+            priority: 'JEE Adv',
+          },
+          {
+            id: 't12',
+            title: 'Substituted Benzene & Retained Names',
+            sub: 'o-, m-, p- positions; toluene, phenol, aniline, benzaldehyde, benzoic acid, anisole',
+            priority: 'High',
+          },
+        ],
+      },
+    ];
+
+    const STAGES = ['lec', 'ncert', 'dpp', 'pyqs', 'rev1', 'rev2'];
+
+    const DEFAULT_PRACTICE_ROWS = [
+      { id: 'p1', name: 'NCERT Class 11 Organic Chemistry Exercises', target: '30', solved: '', accuracy: '', date: '' },
+      { id: 'p2', name: 'Coaching Module / DPP (All Levels)', target: '100', solved: '', accuracy: '', date: '' },
+      { id: 'p3', name: 'JEE Mains Archive PYQs (Last 10 Years)', target: '60', solved: '', accuracy: '', date: '' },
+      { id: 'p4', name: 'JEE Advanced Archive PYQs', target: '25', solved: '', accuracy: '', date: '' },
+      { id: 'p5', name: 'Chapter Mock Test / Error Re-attempt', target: '30', solved: '', accuracy: '', date: '' },
+    ];
+
+    const STORAGE_KEY = 'jee_iupac_tracker_v1';
+
+    // Application State
+    let state = {
+      studentName: '',
+      targetExam: 'JEE Mains + Adv',
+      checks: {}, // e.g., { "t1_lec": true }
+      practice: JSON.parse(JSON.stringify(DEFAULT_PRACTICE_ROWS)),
+      mistakes: [
+        {
+          id: 'm1',
+          tag: 'Special Suffix',
+          compound: 'Cyclohexanecarbaldehyde',
+          note: 'When -CHO is attached directly to a ring, its carbon is NOT counted in the ring; use -carbaldehyde instead of -al.',
+        },
+      ],
+    };
+
+    let currentFilter = 'ALL';
+    let currentSearch = '';
+    let toastTimeout = null;
+
+    // Load from LocalStorage safely
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            checks: parsed.checks || {},
+            practice: Array.isArray(parsed.practice) && parsed.practice.length ? parsed.practice : JSON.parse(JSON.stringify(DEFAULT_PRACTICE_ROWS)),
+            mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          };
+        }
+      } catch (err) {
+        console.error('Could not load saved state:', err);
+      }
+    }
+
+    // Save to LocalStorage safely
+    function saveState(showFeedback = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showFeedback) showToast('Saved automatically');
+      } catch (err) {
+        console.error('Could not save state:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1500);
+    }
+
+    function getPriorityBadge(priority) {
+      switch (priority) {
+        case 'Very High':
+          return '<span class="inline-block px-2 py-0.5 text-xs font-bold rounded-md bg-rose-100 text-rose-800">Very High</span>';
+        case 'High':
+          return '<span class="inline-block px-2 py-0.5 text-xs font-bold rounded-md bg-amber-100 text-amber-800">High</span>';
+        case 'JEE Adv':
+          return '<span class="inline-block px-2 py-0.5 text-xs font-bold rounded-md bg-indigo-100 text-indigo-800">JEE Adv</span>';
+        default:
+          return '<span class="inline-block px-2 py-0.5 text-xs font-semibold rounded-md bg-teal-100 text-teal-800">Core</span>';
+      }
+    }
+
+    // Update overall progress & Unit summary cards
+    function updateProgressMetrics() {
+      let totalChecks = 0;
+      let completedChecks = 0;
+      const unitCardsHtml = [];
+
+      SYLLABUS_DATA.forEach((unit) => {
+        let unitTotal = 0;
+        let unitDone = 0;
+        unit.topics.forEach((topic) => {
+          STAGES.forEach((stage) => {
+            unitTotal++;
+            totalChecks++;
+            if (state.checks[`${topic.id}_${stage}`]) {
+              unitDone++;
+              completedChecks++;
+            }
+          });
+        });
+
+        const pct = unitTotal > 0 ? Math.round((unitDone / unitTotal) * 100) : 0;
+        unitCardsHtml.push(`
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-slate-700 truncate">${unit.shortTitle}</span>
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${pct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-50 text-teal-700'}">${pct}%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-teal-600 h-2 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">${unitDone} of ${unitTotal} milestones</p>
+          </div>
+        `);
+      });
+
+      document.getElementById('unitCardsContainer').innerHTML = unitCardsHtml.join('');
+
+      const overallPct = totalChecks > 0 ? Math.round((completedChecks / totalChecks) * 100) : 0;
+      document.getElementById('completedChecksText').textContent = `${completedChecks} / ${totalChecks}`;
+      document.getElementById('overallPercentBadge').textContent = `${overallPct}%`;
+      document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+    }
+
+    // Render Syllabus Table
+    function renderSyllabus() {
+      const tbody = document.getElementById('syllabusTableBody');
+      const rows = [];
+      const query = currentSearch.trim().toLowerCase();
+
+      SYLLABUS_DATA.forEach((unit) => {
+        const filteredTopics = unit.topics.filter((t) => {
+          const matchesFilter = currentFilter === 'ALL' || t.priority === currentFilter;
+          const matchesQuery =
+            !query ||
+            t.title.toLowerCase().includes(query) ||
+            t.sub.toLowerCase().includes(query);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (filteredTopics.length === 0) return;
+
+        rows.push(`
+          <tr class="bg-teal-50/80 border-y border-teal-200/70">
+            <td colspan="8" class="py-2.5 px-4 text-xs sm:text-sm font-bold text-teal-900">
+              ${unit.unitTitle}
+            </td>
+          </tr>
+        `);
+
+        filteredTopics.forEach((topic) => {
+          const allChecked = STAGES.every((s) => !!state.checks[`${topic.id}_${s}`]);
+          const checkboxesHtml = STAGES.map((stage) => {
+            const key = `${topic.id}_${stage}`;
+            const isChecked = !!state.checks[key];
+            return `
+              <td class="py-3 px-2 text-center">
+                <label class="inline-flex items-center justify-center p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    data-check-key="${key}"
+                    ${isChecked ? 'checked' : ''}
+                    class="syllabus-checkbox w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500 cursor-pointer accent-teal-600"
+                  />
+                </label>
+              </td>
+            `;
+          }).join('');
+
+          rows.push(`
+            <tr class="hover:bg-slate-50/90 transition ${allChecked ? 'bg-emerald-50/30' : ''}">
+              <td class="py-3 px-4">
+                <div class="flex items-start gap-2">
+                  <div>
+                    <p class="font-bold text-slate-900 leading-snug ${allChecked ? 'line-through text-slate-500' : ''}">
+                      ${topic.title}
+                    </p>
+                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                      ${topic.sub}
+                    </p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3 whitespace-nowrap">
+                ${getPriorityBadge(topic.priority)}
+              </td>
+              ${checkboxesHtml}
+            </tr>
+          `);
+        });
+      });
+
+      if (rows.length === 0) {
+        rows.push(`
+          <tr>
+            <td colspan="8" class="py-8 text-center text-sm text-slate-500">
+              No topics match your current filter or search query.
+            </td>
+          </tr>
+        `);
+      }
+
+      tbody.innerHTML = rows.join('');
+    }
+
+    // Render Practice Log
+    function renderPractice() {
+      const tbody = document.getElementById('practiceTableBody');
+      tbody.innerHTML = state.practice
+        .map(
+          (row, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4">
+              <input
+                type="text"
+                data-practice-idx="${idx}"
+                data-field="name"
+                value="${escapeHtml(row.name)}"
+                class="practice-input w-full px-2.5 py-1.5 text-sm font-medium text-slate-900 bg-transparent hover:bg-white focus:bg-white border border-transparent focus:border-teal-500 rounded-lg focus:outline-none"
+              />
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <input
+                type="number"
+                min="0"
+                data-practice-idx="${idx}"
+                data-field="target"
+                value="${escapeHtml(row.target)}"
+                placeholder="0"
+                class="practice-input w-20 text-center px-2 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <input
+                type="number"
+                min="0"
+                data-practice-idx="${idx}"
+                data-field="solved"
+                value="${escapeHtml(row.solved)}"
+                placeholder="0"
+                class="practice-input w-20 text-center px-2 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <input
+                type="number"
+                min="0"
+                max="100"
+                data-practice-idx="${idx}"
+                data-field="accuracy"
+                value="${escapeHtml(row.accuracy)}"
+                placeholder="%"
+                class="practice-input w-20 text-center px-2 py-1.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <input
+                type="date"
+                data-practice-idx="${idx}"
+                data-field="date"
+                value="${escapeHtml(row.date)}"
+                class="practice-input px-2 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      updatePracticeStats();
+    }
+
+    function updatePracticeStats() {
+      let targetSum = 0;
+      let solvedSum = 0;
+      let accSum = 0;
+      let accCount = 0;
+
+      state.practice.forEach((r) => {
+        const t = parseFloat(r.target);
+        const s = parseFloat(r.solved);
+        const a = parseFloat(r.accuracy);
+        if (!isNaN(t)) targetSum += t;
+        if (!isNaN(s)) solvedSum += s;
+        if (!isNaN(a) && r.accuracy !== '') {
+          accSum += a;
+          accCount++;
+        }
+      });
+
+      document.getElementById('totalTargetQs').textContent = targetSum;
+      document.getElementById('totalSolvedQs').textContent = solvedSum;
+      document.getElementById('avgAccuracy').textContent =
+        accCount > 0 ? `${Math.round(accSum / accCount)}%` : '—';
+    }
+
+    // Render Mistake Log
+    function renderMistakes() {
+      const container = document.getElementById('mistakesList');
+      if (state.mistakes.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-6 rounded-xl border border-dashed border-slate-300 text-center text-sm text-slate-500">
+            No mistakes logged yet. Add tricky compounds above as you solve PYQs!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.mistakes
+        .map(
+          (m) => `
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-rose-100 text-rose-800 rounded-md">
+                  ${escapeHtml(m.tag)}
+                </span>
+                <span class="font-bold text-sm text-slate-900">
+                  ${escapeHtml(m.compound)}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ${escapeHtml(m.note)}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-delete-mistake="${m.id}"
+              class="delete-mistake-btn text-xs font-semibold text-slate-400 hover:text-rose-600 px-2 py-1 rounded cursor-pointer"
+              title="Delete entry"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Event Listeners Setup
+    function bindEvents() {
+      // Student profile inputs
+      const nameInput = document.getElementById('studentName');
+      const examSelect = document.getElementById('targetExam');
+      nameInput.value = state.studentName || '';
+      examSelect.value = state.targetExam || 'JEE Mains + Adv';
+
+      nameInput.addEventListener('input', (e) => {
+        state.studentName = e.target.value;
+        saveState(false);
+      });
+
+      examSelect.addEventListener('change', (e) => {
+        state.targetExam = e.target.value;
+        saveState();
+      });
+
+      // Tab Switching
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('bg-teal-600', 'text-white');
+            b.classList.add('text-slate-600', 'hover:bg-slate-100');
+          });
+          btn.classList.add('bg-teal-600', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.add('hidden');
+          });
+          document.getElementById(`tab-${targetTab}`).classList.remove('hidden');
+        });
+      });
+
+      // Syllabus Filter Buttons
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('bg-slate-800', 'text-white');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.add('bg-slate-800', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          renderSyllabus();
+        });
+      });
+
+      // Syllabus Search
+      document.getElementById('topicSearch').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderSyllabus();
+      });
+
+      // Syllabus Checkboxes (Event Delegation)
+      document.getElementById('syllabusTableBody').addEventListener('change', (e) => {
+        if (e.target.classList.contains('syllabus-checkbox')) {
+          const key = e.target.getAttribute('data-check-key');
+          state.checks[key] = e.target.checked;
+          saveState();
+          updateProgressMetrics();
+          renderSyllabus();
+        }
+      });
+
+      // Practice Table Inputs (Event Delegation)
+      document.getElementById('practiceTableBody').addEventListener('input', (e) => {
+        if (e.target.classList.contains('practice-input')) {
+          const idx = parseInt(e.target.getAttribute('data-practice-idx'), 10);
+          const field = e.target.getAttribute('data-field');
+          if (state.practice[idx]) {
+            state.practice[idx][field] = e.target.value;
+            saveState(false);
+            updatePracticeStats();
+          }
+        }
+      });
+
+      // Add Custom Practice Row
+      document.getElementById('addPracticeRowBtn').addEventListener('click', () => {
+        state.practice.push({
+          id: 'p_' + Date.now(),
+          name: 'Custom Practice Sheet / Test',
+          target: '25',
+          solved: '',
+          accuracy: '',
+          date: '',
+        });
+        saveState();
+        renderPractice();
+      });
+
+      // Add Mistake Entry
+      document.getElementById('addMistakeBtn').addEventListener('click', () => {
+        const tag = document.getElementById('mistakeTag').value;
+        const compoundInput = document.getElementById('mistakeCompound');
+        const noteInput = document.getElementById('mistakeNote');
+        const compound = compoundInput.value.trim();
+        const note = noteInput.value.trim();
+
+        if (!compound || !note) {
+          showToast('Please enter both compound and note');
+          return;
+        }
+
+        state.mistakes.unshift({
+          id: 'm_' + Date.now(),
+          tag,
+          compound,
+          note,
+        });
+
+        compoundInput.value = '';
+        noteInput.value = '';
+        saveState();
+        renderMistakes();
+      });
+
+      // Delete Mistake Entry
+      document.getElementById('mistakesList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.delete-mistake-btn');
+        if (btn) {
+          const id = btn.getAttribute('data-delete-mistake');
+          state.mistakes = state.mistakes.filter((m) => m.id !== id);
+          saveState();
+          renderMistakes();
+        }
+      });
+
+      // Reset Confirmation Modal
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+          studentName: '',
+          targetExam: 'JEE Mains + Adv',
+          checks: {},
+          practice: JSON.parse(JSON.stringify(DEFAULT_PRACTICE_ROWS)),
+          mistakes: [],
+        };
+        document.getElementById('studentName').value = '';
+        document.getElementById('targetExam').value = 'JEE Mains + Adv';
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        updateProgressMetrics();
+        renderSyllabus();
+        renderPractice();
+        renderMistakes();
+        showToast('All progress reset');
+      });
+    }
+
+    // Initialize App
+    loadState();
+    updateProgressMetrics();
+    renderSyllabus();
+    renderPractice();
+    renderMistakes();
+    bindEvents();
+  </script>
+</body>
+</html>
